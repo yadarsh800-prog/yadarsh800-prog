@@ -11,8 +11,8 @@ Welcome to my GitHub profile! I'm exploring software development, building proje
 
 ---
 
-### 📌 Pinned & Upcoming
-> Projects and experiments will appear here as I build them!
+### 📌 Projects
+- **[task-tracker-cli](https://github.com/yadarsh800-prog/task-tracker-cli)** — A clean, zero-dependency Python CLI task tracker backed by JSON.
 
 ---
 
