@@ -1,94 +1,7 @@
-/* Emerald-Green Light (default) + Dark Theme for Voice Clean */
+/* Exact Omni Purify Theme (#0b0d10 + #14f1c9 emerald-teal) for Voice Clean */
 :root,
+html[data-theme="dark"],
 html[data-theme="light"] {
-  --bg: #f3f7f5;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #d4e4da;
-  --accent: #059669;
-  --accent-ink: #ffffff;
-  --orange-top: #10b981;
-  --orange-bot: #059669;
-  --orange-lip: #047857;
-  color-scheme: light;
-}
-
-html[data-theme="light"] body {
-  background:
-    radial-gradient(900px 440px at 82% -10%, rgba(16, 185, 129, 0.12), transparent 64%),
-    radial-gradient(640px 380px at 10% 10%, rgba(5, 150, 105, 0.06), transparent 62%),
-    #f3f7f5 !important;
-  color: #0f172a !important;
-}
-
-html[data-theme="light"] h1,
-html[data-theme="light"] .by b,
-html[data-theme="light"] a {
-  color: #0f172a !important;
-}
-
-html[data-theme="light"] h1 .beta {
-  background: #ecfdf5 !important;
-  color: #059669 !important;
-  border: 1px solid #a7f3d0;
-}
-
-html[data-theme="light"] .panel,
-html[data-theme="light"] .rackcol {
-  background: linear-gradient(180deg, #ffffff, #f6faf8) !important;
-  border: 1px solid #d4e4da !important;
-  box-shadow: 0 18px 40px rgba(5, 150, 105, 0.08), inset 0 1px 0 #fff !important;
-}
-
-html[data-theme="light"] .key,
-html[data-theme="light"] .btn,
-html[data-theme="light"] .mini {
-  background: linear-gradient(180deg, #ffffff, #edf5f0) !important;
-  color: #0f172a !important;
-  border: 1px solid #c6dcd0 !important;
-  box-shadow: 0 3px 0 #b6d1c1, 0 4px 10px rgba(5, 150, 105, 0.08) !important;
-}
-
-html[data-theme="light"] .key.orange,
-html[data-theme="light"] #download,
-html[data-theme="light"] #fxDownload {
-  background: linear-gradient(135deg, #10b981, #059669) !important;
-  color: #ffffff !important;
-  border: 0 !important;
-  box-shadow: 0 4px 0 #047857, 0 8px 18px rgba(5, 150, 105, 0.24) !important;
-}
-
-html[data-theme="light"] .seg,
-html[data-theme="light"] .tabsel {
-  background: #e6f0ea !important;
-  border: 1px solid #cde0d5 !important;
-}
-
-html[data-theme="light"] .seg button[aria-pressed="true"],
-html[data-theme="light"] .tabsel button[aria-pressed="true"] {
-  background: #ffffff !important;
-  color: #059669 !important;
-  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.14) !important;
-}
-
-html[data-theme="light"] .led,
-html[data-theme="light"] .switch[aria-checked="true"]::after,
-html[data-theme="light"] button.mini.ledbtn[aria-pressed="true"]::before {
-  background: #10b981 !important;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7) !important;
-}
-
-html[data-theme="light"] .lcd {
-  background: radial-gradient(ellipse 80% 120% at 50% 110%, #e6f9f0 0%, #c8f0dd 55%, #a7e4c7 100%) !important;
-  border: 1px solid #96d6b8 !important;
-}
-
-html[data-theme="light"] .lcdtxt {
-  color: #064e3b !important;
-}
-
-/* Dark Mode (Omni Emerald-Teal) */
-html[data-theme="dark"] {
   --bg: #0b0d10;
   --ink: #f3f5f8;
   --muted: #aeb7c6;
@@ -101,96 +14,101 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
-html[data-theme="dark"] body {
+body {
   background:
-    radial-gradient(900px 440px at 82% -10%, rgba(20, 241, 201, 0.10), transparent 64%),
+    radial-gradient(900px 440px at 82% -10%, rgba(20, 241, 201, 0.11), transparent 64%),
     radial-gradient(640px 380px at 10% 10%, rgba(255, 180, 67, 0.06), transparent 62%),
     #0b0d10 !important;
   color: #f3f5f8 !important;
 }
 
-html[data-theme="dark"] h1,
-html[data-theme="dark"] .by b,
-html[data-theme="dark"] a {
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+}
+
+h1, .by b, a {
   color: #f3f5f8 !important;
 }
 
-html[data-theme="dark"] h1 .beta {
-  background: rgba(20, 241, 201, 0.14) !important;
+h1 .beta {
+  background: rgba(20, 241, 201, 0.12) !important;
   color: #14f1c9 !important;
   border: 1px solid rgba(20, 241, 201, 0.32);
 }
 
-html[data-theme="dark"] .panel,
-html[data-theme="dark"] .rackcol {
+.panel, .rackcol {
   background: linear-gradient(180deg, #171b23, #12151b) !important;
   border: 1px solid #262c38 !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  box-shadow: 0 26px 70px -36px rgba(0, 0, 0, 0.92), 0 4px 16px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-html[data-theme="dark"] .colhead h2,
-html[data-theme="dark"] .sublab,
-html[data-theme="dark"] .fxtitle,
-html[data-theme="dark"] .slider label,
-html[data-theme="dark"] .vuread,
-html[data-theme="dark"] .note {
+.colhead h2, .sublab, .fxtitle, .slider label, .vuread, .note {
   color: #aeb7c6 !important;
 }
 
-html[data-theme="dark"] .key,
-html[data-theme="dark"] .btn,
-html[data-theme="dark"] .mini {
+.key, .btn, .mini {
   background: linear-gradient(180deg, #1e232d, #171b23) !important;
   color: #f3f5f8 !important;
   border: 1px solid #374051 !important;
   box-shadow: 0 3px 0 #090b0f, 0 4px 10px rgba(0, 0, 0, 0.35) !important;
 }
 
-html[data-theme="dark"] .key.orange,
-html[data-theme="dark"] #download,
-html[data-theme="dark"] #fxDownload {
+.key.orange, #download, #fxDownload {
   background: linear-gradient(105deg, #14f1c9, #24d2f0) !important;
   color: #051614 !important;
   border: 0 !important;
   box-shadow: 0 4px 0 #0b8a75, 0 8px 20px rgba(20, 241, 201, 0.25) !important;
 }
 
-html[data-theme="dark"] #play.on,
-html[data-theme="dark"] .key.ikey[aria-pressed="true"] svg,
-html[data-theme="dark"] .key.ikey[aria-checked="true"] svg,
-html[data-theme="dark"] .seg button[aria-pressed="true"],
-html[data-theme="dark"] .tabsel button[aria-pressed="true"] {
+#play.on,
+.key.ikey[aria-pressed="true"] svg,
+.key.ikey[aria-checked="true"] svg,
+.seg button[aria-pressed="true"],
+.tabsel button[aria-pressed="true"] {
   color: #14f1c9 !important;
 }
 
-html[data-theme="dark"] .seg,
-html[data-theme="dark"] .tabsel {
+.seg, .tabsel {
   background: #0e1117 !important;
   border: 1px solid #262c38 !important;
 }
 
-html[data-theme="dark"] .seg button[aria-pressed="true"],
-html[data-theme="dark"] .tabsel button[aria-pressed="true"] {
+.seg button[aria-pressed="true"],
+.tabsel button[aria-pressed="true"] {
   background: #1e232d !important;
   box-shadow: 0 1px 0 rgba(20, 241, 201, 0.25) !important;
 }
 
-html[data-theme="dark"] .led,
-html[data-theme="dark"] .switch[aria-checked="true"]::after,
-html[data-theme="dark"] button.mini.ledbtn[aria-pressed="true"]::before {
+.led,
+.switch[aria-checked="true"]::after,
+button.mini.ledbtn[aria-pressed="true"]::before {
   background: #14f1c9 !important;
   box-shadow: 0 0 8px rgba(20, 241, 201, 0.75) !important;
 }
 
-html[data-theme="dark"] .lcd {
+.lcd {
   background: radial-gradient(ellipse 80% 120% at 50% 110%, #102b29 0%, #0b1c1c 55%, #071213 100%) !important;
   border: 1px solid #263a3a !important;
 }
 
-html[data-theme="dark"] .lcdtxt {
+.lcdtxt {
   color: rgba(20, 241, 201, 0.85) !important;
 }
 
-html.in-studio #themeBtn {
+/* Hide theme button since Omni theme has a single unified studio palette */
+#themeBtn {
   display: none !important;
 }
