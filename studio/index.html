@@ -3,13 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d10">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#059669">
 <meta name="description" content="Unified browser-based media cleanup studio: AI voice cleanup and Gemini/Omni video watermark removal. 100% local in your browser.">
 <title>Omni Studio — Voice &amp; Video Tools</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0d10'/%3E%3Cpath fill='%2314f1c9' d='M12 3.2c.52 4.1 3.7 7.28 7.8 7.8-4.1.52-7.28 3.7-7.8 7.8-.52-4.1-3.7-7.28-7.8-7.8 4.1-.52 7.28-3.7 7.8-7.8Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23059669'/%3E%3Cpath fill='%23ffffff' d='M12 3.2c.52 4.1 3.7 7.28 7.8 7.8-4.1.52-7.28 3.7-7.8 7.8-.52-4.1-3.7-7.28-7.8-7.8 4.1-.52 7.28-3.7 7.8-7.8Z'/%3E%3C/svg%3E">
+<script>(function(){var th=null;try{th=localStorage.getItem("harkatClean.theme")}catch(e){}if(th!=="dark"&&th!=="light")th="light";document.documentElement.dataset.theme=th})()</script>
 <style>
-:root {
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f7f5;
+  --surface: #ffffff;
+  --surface-2: #edf5f0;
+  --surface-3: #e2efe7;
+  --line: #d4e4da;
+  --line-strong: #b6d1c1;
+  --text: #0f172a;
+  --muted: #475569;
+  --brand: #059669;
+  --brand-2: #10b981;
+  --grad: linear-gradient(135deg, #059669, #10b981);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+}
+html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b0d10;
   --surface: #12151b;
@@ -20,10 +37,8 @@
   --text: #f3f5f8;
   --muted: #aeb7c6;
   --brand: #14f1c9;
-  --brand-2: #ffb443;
+  --brand-2: #38e59d;
   --grad: linear-gradient(105deg, #14f1c9, #24d2f0);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -48,11 +63,15 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 18px;
-  background: rgba(18, 21, 27, 0.92);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.06);
   z-index: 10;
   flex-wrap: wrap;
+}
+html[data-theme="dark"] .rackbar {
+  background: rgba(18, 21, 27, 0.94);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 .brand {
   display: flex;
@@ -65,9 +84,12 @@ html, body {
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, rgba(20, 241, 201, 0.18), rgba(36, 210, 240, 0.12));
-  border: 1px solid rgba(20, 241, 201, 0.35);
-  color: var(--brand);
+  background: var(--grad);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+}
+html[data-theme="dark"] .brand-mark {
+  color: #051614;
 }
 .brand-mark svg {
   width: 16px;
@@ -85,8 +107,8 @@ html, body {
 .badge {
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(20, 241, 201, 0.1);
-  border: 1px solid rgba(20, 241, 201, 0.28);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
   color: var(--brand);
   font: 600 10px/1 var(--mono);
   letter-spacing: 0.08em;
@@ -115,18 +137,22 @@ html, body {
 }
 .modbtn:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-3);
 }
 .modbtn[aria-selected="true"] {
   background: var(--grad);
-  color: #051614;
+  color: #ffffff;
   font-weight: 700;
+  box-shadow: 0 3px 12px rgba(5, 150, 105, 0.28);
+}
+html[data-theme="dark"] .modbtn[aria-selected="true"] {
+  color: #051614;
   box-shadow: 0 4px 16px rgba(20, 241, 201, 0.25);
 }
 .modnum {
   font-family: var(--mono);
   font-size: 11px;
-  opacity: 0.7;
+  opacity: 0.75;
 }
 .actions {
   display: flex;
@@ -139,8 +165,8 @@ html, body {
   gap: 7px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(20, 241, 201, 0.08);
-  border: 1px solid rgba(20, 241, 201, 0.22);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
   font: 600 11px/1 var(--mono);
   color: var(--brand);
 }
@@ -149,7 +175,7 @@ html, body {
   height: 7px;
   border-radius: 50%;
   background: var(--brand);
-  box-shadow: 0 0 8px var(--brand);
+  box-shadow: 0 0 6px var(--brand);
 }
 .mini {
   display: inline-flex;
@@ -162,14 +188,14 @@ html, body {
   border-radius: 9px;
   cursor: pointer;
   text-decoration: none;
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text);
   font: 600 11.5px/1 var(--font);
   transition: border-color 0.15s, background 0.15s;
 }
 .mini:hover {
   border-color: var(--brand);
-  background: var(--surface-3);
+  background: var(--surface-2);
 }
 .stage {
   position: relative;
@@ -225,6 +251,7 @@ html, body {
 
     <div class="actions">
       <span class="localpill" title="All audio and video stays in your browser"><i class="dot" aria-hidden="true"></i> 100% Local</span>
+      <button class="mini" id="themeBtn" type="button" title="Switch light / dark mode">Dark</button>
       <a class="mini" id="popoutLink" href="../clean-tool/index.html" target="_blank" rel="noopener" title="Open active tool in new tab">Popout ↗</a>
     </div>
   </header>
@@ -249,6 +276,36 @@ html, body {
   };
   var tabs = document.querySelectorAll(".modbtn[data-tool]");
   var popout = document.getElementById("popoutLink");
+  var themeBtn = document.getElementById("themeBtn");
+
+  function syncThemeToFrames(th) {
+    Object.keys(tools).forEach(function (k) {
+      var fr = tools[k].frame;
+      try {
+        if (fr.contentDocument && fr.contentDocument.documentElement) {
+          fr.contentDocument.documentElement.dataset.theme = th;
+        }
+        if (fr.contentWindow) {
+          fr.contentWindow.postMessage({ type: "studio-theme", theme: th }, "*");
+        }
+      } catch (e) {}
+    });
+  }
+
+  function updateThemeLabel(th) {
+    themeBtn.textContent = th === "dark" ? "Light" : "Dark";
+  }
+
+  var curTheme = document.documentElement.dataset.theme || "light";
+  updateThemeLabel(curTheme);
+
+  themeBtn.addEventListener("click", function () {
+    curTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = curTheme;
+    try { localStorage.setItem("harkatClean.theme", curTheme); } catch (e) {}
+    updateThemeLabel(curTheme);
+    syncThemeToFrames(curTheme);
+  });
 
   function selectTool(name) {
     if (!tools[name]) name = "clean";
@@ -272,6 +329,12 @@ html, body {
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
       selectTool(btn.dataset.tool);
+    });
+  });
+
+  Object.keys(tools).forEach(function (k) {
+    tools[k].frame.addEventListener("load", function () {
+      syncThemeToFrames(document.documentElement.dataset.theme || "light");
     });
   });
 
