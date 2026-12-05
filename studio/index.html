@@ -3,34 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Unified browser-based media cleanup studio: AI voice cleanup and Gemini/Omni video watermark removal. 100% local in your browser.">
-<title>Clean Studio — Voice &amp; Video Tools</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff9d34'/%3E%3Cpath d='M18 32h4m4-10v20m6-26v32m6-24v16m6-12v8m4-4h4' stroke='%23211200' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>(function(){var th=null;try{th=localStorage.getItem("harkatClean.theme")}catch(e){}if(th!=="dark"&&th!=="light")th="light";document.documentElement.dataset.theme=th})()</script>
+<title>Omni Studio — Voice &amp; Video Tools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0d10'/%3E%3Cpath fill='%2314f1c9' d='M12 3.2c.52 4.1 3.7 7.28 7.8 7.8-4.1.52-7.28 3.7-7.8 7.8-.52-4.1-3.7-7.28-7.8-7.8 4.1-.52 7.28-3.7 7.8-7.8Z'/%3E%3C/svg%3E">
 <style>
 :root {
-  --bg: #d8d5ce;
-  --panel: linear-gradient(180deg, #f8f7f3, #e9e7e1);
-  --ink: #3d3b38;
-  --muted: #7a776f;
-  --line: #cfcbc3;
-  --well: #dfdcd4;
-  --orange-top: #ffca6d;
-  --orange-bot: #ff9d34;
-  --orange-lip: #da6b00;
-  --body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-}
-html[data-theme="dark"] {
-  --bg: #151515;
-  --panel: linear-gradient(180deg, #2d2c2a, #222120);
-  --ink: #e6e3dc;
-  --muted: #9a968d;
-  --line: #3a3834;
-  --well: #1a1917;
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --surface: #12151b;
+  --surface-2: #171b23;
+  --surface-3: #1e232d;
+  --line: #262c38;
+  --line-strong: #374051;
+  --text: #f3f5f8;
+  --muted: #aeb7c6;
+  --brand: #14f1c9;
+  --brand-2: #ffb443;
+  --grad: linear-gradient(105deg, #14f1c9, #24d2f0);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -38,8 +31,9 @@ html, body {
   height: 100%;
   overflow: hidden;
   background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
 }
 .studio {
   display: flex;
@@ -54,72 +48,85 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 18px;
-  background: var(--panel);
+  background: rgba(18, 21, 27, 0.92);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
   z-index: 10;
   flex-wrap: wrap;
-}
-html[data-theme="dark"] .rackbar {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(20, 241, 201, 0.18), rgba(36, 210, 240, 0.12));
+  border: 1px solid rgba(20, 241, 201, 0.35);
+  color: var(--brand);
+}
+.brand-mark svg {
+  width: 16px;
+  height: 16px;
+}
 .brand h1 {
   margin: 0;
-  font: 800 22px/1 var(--body);
-  letter-spacing: -0.03em;
+  font: 700 17px/1 var(--font);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.brand h1 span {
+  color: var(--brand);
 }
 .badge {
   padding: 3px 8px;
   border-radius: 999px;
-  background: #111;
-  color: #fff;
-  font: 700 10px/1 var(--mono);
+  background: rgba(20, 241, 201, 0.1);
+  border: 1px solid rgba(20, 241, 201, 0.28);
+  color: var(--brand);
+  font: 600 10px/1 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-html[data-theme="dark"] .badge {
-  background: #3a3834;
-  color: #e6e3dc;
 }
 .modules {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 14px;
-  background: var(--well);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
 }
 .modbtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 8px 14px;
   cursor: pointer;
   background: transparent;
   color: var(--muted);
-  font: 700 11px/1.1 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 600 12px/1.1 var(--font);
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 .modbtn:hover {
-  color: var(--ink);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
 }
 .modbtn[aria-selected="true"] {
-  background: linear-gradient(180deg, var(--orange-top), var(--orange-bot));
-  color: #211200;
-  box-shadow: 0 3px 0 var(--orange-lip), 0 4px 10px rgba(200, 100, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: var(--grad);
+  color: #051614;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(20, 241, 201, 0.25);
 }
 .modnum {
-  opacity: 0.65;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.7;
 }
 .actions {
   display: flex;
@@ -129,45 +136,40 @@ html[data-theme="dark"] .badge {
 .localpill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font: 600 10px/1 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 0 6px;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 241, 201, 0.08);
+  border: 1px solid rgba(20, 241, 201, 0.22);
+  font: 600 11px/1 var(--mono);
+  color: var(--brand);
 }
 .dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2c7a4b;
-  box-shadow: 0 0 6px rgba(44, 122, 75, 0.6);
+  background: var(--brand);
+  box-shadow: 0 0 8px var(--brand);
 }
 .mini {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 34px;
+  height: 32px;
   padding: 0 12px;
-  border: 0;
-  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
   cursor: pointer;
   text-decoration: none;
-  background: linear-gradient(180deg, #ffffff, #e6e3dc);
-  color: #545250;
-  box-shadow: 0 2px 0 #b9b5ac, inset 0 1px 0 #fff;
-  font: 700 10.5px/1 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 11.5px/1 var(--font);
+  transition: border-color 0.15s, background 0.15s;
 }
-html[data-theme="dark"] .mini {
-  background: linear-gradient(180deg, #353430, #282724);
-  color: #e6e3dc;
-  box-shadow: 0 2px 0 #141413, inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.mini:active {
-  transform: translateY(1px);
+.mini:hover {
+  border-color: var(--brand);
+  background: var(--surface-3);
 }
 .stage {
   position: relative;
@@ -196,7 +198,7 @@ html[data-theme="dark"] .mini {
   }
   .modbtn {
     padding: 7px 10px;
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 </style>
@@ -205,7 +207,10 @@ html[data-theme="dark"] .mini {
 <div class="studio">
   <header class="rackbar">
     <div class="brand">
-      <h1>clean studio</h1>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4c.58 4.55 4.05 8.02 8.6 8.6-4.55.58-8.02 4.05-8.6 8.6-.58-4.55-4.05-8.02-8.6-8.6 4.55-.58 8.02-4.05 8.6-8.6Z"/></svg>
+      </span>
+      <h1>Omni<span>Studio</span></h1>
       <span class="badge">Suite</span>
     </div>
 
@@ -220,7 +225,6 @@ html[data-theme="dark"] .mini {
 
     <div class="actions">
       <span class="localpill" title="All audio and video stays in your browser"><i class="dot" aria-hidden="true"></i> 100% Local</span>
-      <button class="mini" id="themeBtn" type="button" title="Toggle light / dark theme">Theme</button>
       <a class="mini" id="popoutLink" href="../clean-tool/index.html" target="_blank" rel="noopener" title="Open active tool in new tab">Popout ↗</a>
     </div>
   </header>
@@ -245,36 +249,6 @@ html[data-theme="dark"] .mini {
   };
   var tabs = document.querySelectorAll(".modbtn[data-tool]");
   var popout = document.getElementById("popoutLink");
-  var themeBtn = document.getElementById("themeBtn");
-
-  function syncThemeToFrames(th) {
-    Object.keys(tools).forEach(function (k) {
-      var fr = tools[k].frame;
-      try {
-        if (fr.contentDocument && fr.contentDocument.documentElement) {
-          fr.contentDocument.documentElement.dataset.theme = th;
-        }
-        if (fr.contentWindow) {
-          fr.contentWindow.postMessage({ type: "studio-theme", theme: th }, "*");
-        }
-      } catch (e) {}
-    });
-  }
-
-  function updateThemeLabel(th) {
-    themeBtn.textContent = th === "dark" ? "Light" : "Dark";
-  }
-
-  var curTheme = document.documentElement.dataset.theme || "light";
-  updateThemeLabel(curTheme);
-
-  themeBtn.addEventListener("click", function () {
-    curTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = curTheme;
-    try { localStorage.setItem("harkatClean.theme", curTheme); } catch (e) {}
-    updateThemeLabel(curTheme);
-    syncThemeToFrames(curTheme);
-  });
 
   function selectTool(name) {
     if (!tools[name]) name = "clean";
@@ -298,12 +272,6 @@ html[data-theme="dark"] .mini {
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
       selectTool(btn.dataset.tool);
-    });
-  });
-
-  Object.keys(tools).forEach(function (k) {
-    tools[k].frame.addEventListener("load", function () {
-      syncThemeToFrames(document.documentElement.dataset.theme || "light");
     });
   });
 
