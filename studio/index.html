@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-active-tool="clean">
+<html lang="en" data-active-tool="omni">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Unified browser-based media cleanup studio: AI voice cleanup and Gemini/Omni video watermark removal. 100% local in your browser.">
-<title>Studio — Voice Clean &amp; Omni Watermark</title>
+<title>Studio — Video Watermark &amp; Voice Clean</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -187,22 +187,22 @@ html[data-active-tool="omni"] .badge {
     </div>
 
     <nav class="modules" role="tablist" aria-label="Studio tools">
-      <button class="modbtn" role="tab" id="tab-clean" data-tool="clean" aria-selected="true">
-        <span class="modnum">01</span> Voice Clean
+      <button class="modbtn" role="tab" id="tab-omni" data-tool="omni" aria-selected="true">
+        <span class="modnum">01</span> Video Watermark
       </button>
-      <button class="modbtn" role="tab" id="tab-omni" data-tool="omni" aria-selected="false">
-        <span class="modnum">02</span> Video Watermark
+      <button class="modbtn" role="tab" id="tab-clean" data-tool="clean" aria-selected="false">
+        <span class="modnum">02</span> Voice Clean
       </button>
     </nav>
 
     <div class="actions">
-      <a class="mini" id="popoutLink" href="../clean-tool/index.html?v=orig2" target="_blank" rel="noopener" title="Open active tool in new tab">Open Tab ↗</a>
+      <a class="mini" id="popoutLink" href="./omni/index.html?v=orig2" target="_blank" rel="noopener" title="Open active tool in new tab">Open Tab ↗</a>
     </div>
   </header>
 
   <main class="stage">
-    <iframe class="toolframe" id="frame-clean" title="Voice Clean (Model C-01)" src="../clean-tool/index.html?v=orig2"></iframe>
-    <iframe class="toolframe" id="frame-omni" title="Omni Video Watermark Remover" data-src="./omni/index.html?v=orig2" hidden></iframe>
+    <iframe class="toolframe" id="frame-omni" title="Omni Video Watermark Remover" src="./omni/index.html?v=orig2"></iframe>
+    <iframe class="toolframe" id="frame-clean" title="Voice Clean (Model C-01)" data-src="../clean-tool/index.html?v=orig2" hidden></iframe>
   </main>
 </div>
 
@@ -222,7 +222,7 @@ html[data-active-tool="omni"] .badge {
   var popout = document.getElementById("popoutLink");
 
   function selectTool(name) {
-    if (!tools[name]) name = "clean";
+    if (!tools[name]) name = "omni";
     document.documentElement.setAttribute("data-active-tool", name);
     tabs.forEach(function (btn) {
       btn.setAttribute("aria-selected", btn.dataset.tool === name ? "true" : "false");
