@@ -44,7 +44,6 @@ html[data-active-tool="omni"] {
 html, body {
   margin: 0;
   height: 100%;
-  overflow: hidden;
   background: var(--stage-bg);
   color: var(--bar-ink);
   font-family: var(--font);
@@ -151,7 +150,9 @@ html[data-active-tool="omni"] .badge {
   flex: 1 1 auto;
   min-height: 0;
   background: var(--stage-bg);
+  -webkit-overflow-scrolling: touch;
 }
+/* Keep both iframes laid out with real width/height so canvases never initialize at 0x0 */
 .toolframe {
   position: absolute;
   inset: 0;
@@ -159,8 +160,28 @@ html[data-active-tool="omni"] .badge {
   height: 100%;
   border: 0;
   display: block;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
-.toolframe[hidden] {
+.toolframe.active {
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  font: 600 12px/1 var(--mono);
+  color: var(--bar-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.loader[hidden] {
   display: none;
 }
 @media (max-width: 720px) {
@@ -189,47 +210,64 @@ html[data-active-tool="omni"] .badge {
     </nav>
 
     <div class="actions">
-      <a class="mini" id="popoutLink" href="./omni/index.html?v=orig2" target="_blank" rel="noopener" title="Open active tool in new tab">Open Tab ↗</a>
+      <a class="mini" id="popoutLink" href="./omni/index.html?v=orig3" target="_blank" rel="noopener" title="Open active tool in new tab">Open Tab ↗</a>
     </div>
   </header>
 
   <main class="stage">
-    <iframe class="toolframe" id="frame-omni" title="Omni Video Watermark Remover" src="./omni/index.html?v=orig2"></iframe>
-    <iframe class="toolframe" id="frame-clean" title="Voice Clean (Model C-01)" data-src="../clean-tool/index.html?v=orig2" hidden></iframe>
+    <div class="loader" id="loader">Loading tool...</div>
+    <iframe class="toolframe active" id="frame-omni" title="Omni Video Watermark Remover" src="./omni/index.html?v=orig3" scrolling="yes"></iframe>
+    <iframe class="toolframe" id="frame-clean" title="Voice Clean (Model C-01)" src="../clean-tool/index.html?v=orig3" scrolling="yes"></iframe>
   </main>
 </div>
 
 <script>
 (function () {
   var tools = {
-    clean: {
-      frame: document.getElementById("frame-clean"),
-      url: "../clean-tool/index.html?v=orig2"
-    },
     omni: {
       frame: document.getElementById("frame-omni"),
-      url: "./omni/index.html?v=orig2"
+      url: "./omni/index.html?v=orig3",
+      loaded: false
+    },
+    clean: {
+      frame: document.getElementById("frame-clean"),
+      url: "../clean-tool/index.html?v=orig3",
+      loaded: false
     }
   };
   var tabs = document.querySelectorAll(".modbtn[data-tool]");
   var popout = document.getElementById("popoutLink");
+  var loader = document.getElementById("loader");
+  var activeTool = "omni";
+
+  function updateLoader() {
+    loader.hidden = !!tools[activeTool].loaded;
+  }
+
+  Object.keys(tools).forEach(function (k) {
+    tools[k].frame.addEventListener("load", function () {
+      tools[k].loaded = true;
+      updateLoader();
+      try {
+        tools[k].frame.contentWindow.dispatchEvent(new Event("resize"));
+      } catch (e) {}
+    });
+  });
 
   function selectTool(name) {
     if (!tools[name]) name = "omni";
+    activeTool = name;
     document.documentElement.setAttribute("data-active-tool", name);
     tabs.forEach(function (btn) {
       btn.setAttribute("aria-selected", btn.dataset.tool === name ? "true" : "false");
     });
     Object.keys(tools).forEach(function (k) {
-      var fr = tools[k].frame;
-      var active = k === name;
-      if (active && !fr.getAttribute("src") && fr.dataset.src) {
-        fr.setAttribute("src", fr.dataset.src);
-      }
-      fr.hidden = !active;
+      tools[k].frame.classList.toggle("active", k === name);
     });
     popout.href = tools[name].url;
+    updateLoader();
     try {
+      tools[name].frame.contentWindow.dispatchEvent(new Event("resize"));
       history.replaceState(null, "", "#" + name);
     } catch (e) {}
   }
