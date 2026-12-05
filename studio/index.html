@@ -1,37 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active-tool="clean">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d10">
-<meta name="color-scheme" content="dark">
 <meta name="description" content="Unified browser-based media cleanup studio: AI voice cleanup and Gemini/Omni video watermark removal. 100% local in your browser.">
-<title>Omni Studio — Voice &amp; Video Tools</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0d10'/%3E%3Cpath fill='%2314f1c9' d='M12 3.2c.52 4.1 3.7 7.28 7.8 7.8-4.1.52-7.28 3.7-7.8 7.8-.52-4.1-3.7-7.28-7.8-7.8 4.1-.52 7.28-3.7 7.8-7.8Z'/%3E%3C/svg%3E">
+<title>Studio — Voice Clean &amp; Omni Watermark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff9d34'/%3E%3Cpath d='M18 32h4m4-10v20m6-26v32m6-24v16m6-12v8m4-4h4' stroke='%23211200' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0b0d10;
-  --surface: #12151b;
-  --surface-2: #171b23;
-  --surface-3: #1e232d;
-  --line: #262c38;
-  --line-strong: #374051;
-  --text: #f3f5f8;
-  --muted: #aeb7c6;
-  --brand: #14f1c9;
-  --brand-2: #ffb443;
-  --grad: linear-gradient(105deg, #14f1c9, #24d2f0);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+  --bar-bg: linear-gradient(180deg, #f8f7f3, #e9e7e1);
+  --bar-ink: #545250;
+  --bar-muted: #7a776f;
+  --bar-line: #cfcbc3;
+  --well-bg: #dfdcd4;
+  --pill-bg: linear-gradient(180deg, #ffca6d, #ff9d34);
+  --pill-ink: #211200;
+  --pill-shadow: 0 3px 0 #da6b00, 0 4px 10px rgba(200, 100, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --mini-bg: linear-gradient(180deg, #ffffff, #e6e3dc);
+  --mini-ink: #545250;
+  --mini-line: #b9b5ac;
+  --stage-bg: #d8d5ce;
+  --font: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+html[data-active-tool="omni"] {
+  --bar-bg: rgba(18, 21, 27, 0.96);
+  --bar-ink: #f3f5f8;
+  --bar-muted: #aeb7c6;
+  --bar-line: #262c38;
+  --well-bg: #171b23;
+  --pill-bg: linear-gradient(105deg, #14f1c9, #24d2f0);
+  --pill-ink: #051614;
+  --pill-shadow: 0 4px 16px rgba(20, 241, 201, 0.25);
+  --mini-bg: #171b23;
+  --mini-ink: #f3f5f8;
+  --mini-line: #374051;
+  --stage-bg: #0b0d10;
 }
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--stage-bg);
+  color: var(--bar-ink);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
@@ -47,109 +62,75 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 18px;
-  background: rgba(18, 21, 27, 0.92);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
+  padding: 9px 18px;
+  background: var(--bar-bg);
+  border-bottom: 1px solid var(--bar-line);
   z-index: 10;
   flex-wrap: wrap;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, rgba(20, 241, 201, 0.18), rgba(36, 210, 240, 0.12));
-  border: 1px solid rgba(20, 241, 201, 0.35);
-  color: var(--brand);
-}
-.brand-mark svg {
-  width: 16px;
-  height: 16px;
+  gap: 9px;
 }
 .brand h1 {
   margin: 0;
-  font: 700 17px/1 var(--font);
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-.brand h1 span {
-  color: var(--brand);
+  font: 800 18px/1 var(--font);
+  letter-spacing: -0.03em;
+  color: var(--bar-ink);
 }
 .badge {
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(20, 241, 201, 0.1);
-  border: 1px solid rgba(20, 241, 201, 0.28);
-  color: var(--brand);
-  font: 600 10px/1 var(--mono);
-  letter-spacing: 0.08em;
+  background: #111;
+  color: #fff;
+  font: 700 9.5px/1 var(--mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+html[data-active-tool="omni"] .badge {
+  background: rgba(20, 241, 201, 0.12);
+  border: 1px solid rgba(20, 241, 201, 0.3);
+  color: #14f1c9;
 }
 .modules {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
   border-radius: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  background: var(--well-bg);
+  border: 1px solid var(--bar-line);
 }
 .modbtn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   border: 0;
   border-radius: 8px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   cursor: pointer;
   background: transparent;
-  color: var(--muted);
-  font: 600 12px/1.1 var(--font);
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  color: var(--bar-muted);
+  font: 700 11px/1.1 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s;
 }
 .modbtn:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--bar-ink);
 }
 .modbtn[aria-selected="true"] {
-  background: var(--grad);
-  color: #051614;
-  font-weight: 700;
-  box-shadow: 0 4px 16px rgba(20, 241, 201, 0.25);
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  box-shadow: var(--pill-shadow);
 }
 .modnum {
-  font-family: var(--mono);
-  font-size: 11px;
-  opacity: 0.7;
+  opacity: 0.65;
 }
 .actions {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.localpill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(20, 241, 201, 0.08);
-  border: 1px solid rgba(20, 241, 201, 0.22);
-  font: 600 11px/1 var(--mono);
-  color: var(--brand);
-}
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow: 0 0 8px var(--brand);
 }
 .mini {
   display: inline-flex;
@@ -158,24 +139,21 @@ html, body {
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--mini-line);
   border-radius: 9px;
   cursor: pointer;
   text-decoration: none;
-  background: var(--surface-2);
-  color: var(--text);
-  font: 600 11.5px/1 var(--font);
-  transition: border-color 0.15s, background 0.15s;
-}
-.mini:hover {
-  border-color: var(--brand);
-  background: var(--surface-3);
+  background: var(--mini-bg);
+  color: var(--mini-ink);
+  font: 700 10.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .stage {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  background: var(--bg);
+  background: var(--stage-bg);
 }
 .toolframe {
   position: absolute;
@@ -193,12 +171,9 @@ html, body {
     padding: 8px 12px;
     gap: 8px;
   }
-  .localpill {
-    display: none;
-  }
   .modbtn {
     padding: 7px 10px;
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 </style>
@@ -207,11 +182,8 @@ html, body {
 <div class="studio">
   <header class="rackbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4c.58 4.55 4.05 8.02 8.6 8.6-4.55.58-8.02 4.05-8.6 8.6-.58-4.55-4.05-8.02-8.6-8.6 4.55-.58 8.02-4.05 8.6-8.6Z"/></svg>
-      </span>
-      <h1>Omni<span>Studio</span></h1>
-      <span class="badge">Suite</span>
+      <h1>studio</h1>
+      <span class="badge">2 Tools</span>
     </div>
 
     <nav class="modules" role="tablist" aria-label="Studio tools">
@@ -224,14 +196,13 @@ html, body {
     </nav>
 
     <div class="actions">
-      <span class="localpill" title="All audio and video stays in your browser"><i class="dot" aria-hidden="true"></i> 100% Local</span>
-      <a class="mini" id="popoutLink" href="../clean-tool/index.html" target="_blank" rel="noopener" title="Open active tool in new tab">Popout ↗</a>
+      <a class="mini" id="popoutLink" href="../clean-tool/index.html?v=orig2" target="_blank" rel="noopener" title="Open active tool in new tab">Open Tab ↗</a>
     </div>
   </header>
 
   <main class="stage">
-    <iframe class="toolframe" id="frame-clean" title="Voice Clean (Model C-01)" src="../clean-tool/index.html"></iframe>
-    <iframe class="toolframe" id="frame-omni" title="Omni Video Watermark Remover" data-src="./omni/index.html" hidden></iframe>
+    <iframe class="toolframe" id="frame-clean" title="Voice Clean (Model C-01)" src="../clean-tool/index.html?v=orig2"></iframe>
+    <iframe class="toolframe" id="frame-omni" title="Omni Video Watermark Remover" data-src="./omni/index.html?v=orig2" hidden></iframe>
   </main>
 </div>
 
@@ -240,11 +211,11 @@ html, body {
   var tools = {
     clean: {
       frame: document.getElementById("frame-clean"),
-      url: "../clean-tool/index.html"
+      url: "../clean-tool/index.html?v=orig2"
     },
     omni: {
       frame: document.getElementById("frame-omni"),
-      url: "./omni/index.html"
+      url: "./omni/index.html?v=orig2"
     }
   };
   var tabs = document.querySelectorAll(".modbtn[data-tool]");
@@ -252,6 +223,7 @@ html, body {
 
   function selectTool(name) {
     if (!tools[name]) name = "clean";
+    document.documentElement.setAttribute("data-active-tool", name);
     tabs.forEach(function (btn) {
       btn.setAttribute("aria-selected", btn.dataset.tool === name ? "true" : "false");
     });
